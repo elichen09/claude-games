@@ -10,7 +10,7 @@ export const GAMES: GameManifest[] = [
     title: "That Bush Moved",
     tagline: "Hide and seek, with rockets. Turn into a barrel, find your rival, and shoot first.",
     description:
-      "A one-against-one hide and seek shooter in 3D pixel art. Turn into almost anything, find wild weapons and power-ups on four islands, and play a friend by code or take on the computer.",
+      "A one-against-one hide and seek shooter in 3D pixel art. Turn into almost anything, find wild weapons and power-ups on six islands, and play a friend by code or take on the computer.",
     status: "live",
     href: "/that-bush-moved/index.html",
     coverWorld: "orbit",
