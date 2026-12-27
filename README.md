@@ -1,10 +1,9 @@
 # Offbeat Arcade
 
-A pixel-art arcade of quick, clever browser games, built with Next.js and deployed on Vercel.
-The first game is **Deep Cut**: name the answer nobody else would.
+A pixel-art arcade of browser games, built with Next.js and deployed on Vercel.
+The game in it now is **That Bush Moved**: one-against-one hide and seek, with rockets.
 
-Every page sits on a full-screen pixel world (Abyss, Core, Collage, Orbit) that games can drive:
-your score sinks the bathysphere, drills the probe, floats the balloon or launches the rocket.
+The arcade's pages sit on a full-screen pixel world (Abyss, Core, Collage, Orbit) that games can drive.
 
 ## Run it locally
 
@@ -60,8 +59,9 @@ src/
     registry.ts               every game's title, tagline, status and cover
     loaders.ts                lazy client imports, one per game
     server.ts                 each game's server actions
-    deep-cut/                 the first game
     _template/                the starter copied by `npm run new-game`
+public/
+  that-bush-moved/            the game: plain HTML, CSS and JavaScript modules, no build step
 scripts/new-game.mjs          scaffolder
 ```
 
@@ -76,7 +76,7 @@ it is playable at `/games/word-chain` but not listed on the home page. When it's
 `src/games/registry.ts` (or `"soon"` to tease it with a "Coming soon" card).
 
 A game is any object with a `mount(root, ctx)` function that renders into `root` and returns a cleanup function.
-Write it in plain DOM like Deep Cut, or render React into it with `createRoot(root)`. `ctx` gives every game:
+Write it in plain DOM, or render React into it with `createRoot(root)`. `ctx` gives every game:
 
 | `ctx.world` | the pixel world behind the page: `setValue()` moves the camera, `burst()` fires pixel confetti, `follow()` switches between score-following and scroll-following, `set()` changes worlds |
 |---|---|
@@ -91,29 +91,18 @@ private. Throw `ActionError(status, code)` to return an error; anything else you
 Style a game with the shared tokens (`var(--accent)`, `var(--panel)`, `var(--display)`, `.panel`, `.go`, `.field`…)
 so it looks right in all four worlds.
 
-## Deep Cut
+A game that wants the whole page to itself can skip all of that: put it in `public/<slug>/` and set
+`href: "/<slug>/index.html"` on its entry in `registry.ts`. That is how That Bush Moved works.
 
-- Prompts live in `src/games/deep-cut/data/prompts.ts` (187 prompts). The file header explains the format.
-- `data/longtail/` adds rare-but-valid answers per prompt (about 26,400 answers in total), so niche picks count.
-  Anything a board marks `=0` stays rejected.
-- Matching, scoring and the daily seed are in `logic.ts`. Only answers on the board count; small typos are autocorrected.
+## That Bush Moved
 
-## Decision Room
-
-A live decision reveal for debate elimination rounds (`/games/decision-room`).
-
-1. The moderator enters the passcode (`eli123`, or `DECISION_ROOM_PASSCODE`), sets up the round (Aff/Neg or Pro/Con,
-   team codes, debaters, panel size) and gets a 4-letter room code plus a join link.
-2. Judges open the link or type the code, then submit a winner, speaker points and an RFD. They can edit until the reveal.
-   The moderator can turn in a ballot too.
-3. **View decision** locks the ballots. Most ballots wins; a tied panel is broken on team speaker points.
-   Gary flips the ballots one by one and announces "It was a 2–1 for the Con from Lincoln Sudbury AB", followed by
-   squirrels, low-point wins, top speaker, the themes the RFDs leaned on (weighing, drops, framework…) and key quotes.
-   Every judge's screen plays the reveal as well.
-
-The RFD stats come from plain text analysis in `src/games/decision-room/analyze.ts`; no AI service is involved.
-Rooms are stored through `src/lib/server/kv.ts`: set `KV_REST_API_URL` and `KV_REST_API_TOKEN` (an Upstash Redis
-from Vercel's Storage tab) for production, because in-memory rooms aren't shared between Vercel's server instances.
+- Lives in `public/that-bush-moved/`. three.js and PeerJS load from jsDelivr, pinned to exact versions.
+- `land.js` grows the islands, `props.js` builds the things on them, `gfx.js` and `view.js` draw them, `hunter.js` and
+  `hero.js` make the hunters, `game.js` holds the rules, `bot.js` is the computer rival, `audio.js` makes every sound,
+  and `main.js` ties it together.
+- **Playing a friend:** `net.js` runs the match and `room.js` connects the two browsers. The free PeerJS service matches
+  them by code, then they talk directly over WebRTC (or through its relay if a network blocks that). There is no
+  server, key or environment variable to set up.
 
 ## Scripts
 

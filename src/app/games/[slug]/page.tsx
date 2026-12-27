@@ -6,7 +6,7 @@ import { GameHost } from "@/components/GameHost";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return GAMES.filter((g) => g.status !== "soon").map((g) => ({ slug: g.slug }));
+  return GAMES.filter((g) => g.status !== "soon" && !g.href).map((g) => ({ slug: g.slug }));
 }
 export const dynamicParams = false;
 
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function GamePage({ params }: Props) {
   const { slug } = await params;
   const game = getGame(slug);
-  if (!game || game.status === "soon") notFound();
+  if (!game || game.status === "soon" || game.href) notFound();
   return (
     <>
       <GameHost slug={slug} />

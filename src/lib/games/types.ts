@@ -11,6 +11,8 @@ export interface GameManifest {
   description: string;
   /** live = listed and playable; soon = listed as coming soon; hidden = playable by URL only (for testing). */
   status: "live" | "soon" | "hidden";
+  /** For a game that is its own page in public/<slug>/ and doesn't use the arcade's code: the page's address. */
+  href?: string;
   /** The world shown behind the card's cover art. */
   coverWorld: WorldId;
   tags: string[];

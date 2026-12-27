@@ -2,8 +2,8 @@
 export const site = {
   name: "Offbeat Arcade",
   shortName: "Offbeat",
-  tagline: "Small games where the obvious answer loses.",
+  tagline: "Pixel-art games to play with a friend.",
   description:
-    "A pixel-art arcade of quick, clever games. Start with Deep Cut: name the answer nobody else would.",
+    "A pixel-art arcade. Start with That Bush Moved: hide and seek, with rockets.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
 };
